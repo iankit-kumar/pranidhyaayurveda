@@ -450,3 +450,8 @@ textarea{min-height:140px;resize:vertical}
 [hidden]{display:none!important}
 @media (max-width:600px){.nav .brand{font-size:1rem;white-space:nowrap}.nav .brand img{height:30px;width:30px}.nav{padding-left:14px}}
 @media (max-width:980px){.nav-links a.active{color:var(--leaf);background:none!important}}
+
+/* Social icons */
+.social{display:flex;gap:10px;margin-top:18px}
+.social a{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-d);display:grid;place-items:center;color:#cfe3d9;transition:.3s var(--ease)}
+.social a:hover{background:var(--leaf);border-color:var(--leaf);color:var(--forest);transform:translateY(-3px)}

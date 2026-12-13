@@ -6,6 +6,8 @@ window.SITE = {
   phone: "+91 9408400434",
   whatsapp: "919408400434", // country code + number, no + or spaces
   address: "Pranidhya Head Office, Lucknow, 226301",
+  instagram: "https://www.instagram.com/pranidhyaayurveda",
+  facebook: "https://www.facebook.com/share/1FfHwmMeNf/",
   logo: "images/logo.png",
   founderPhoto: "images/founder.png",
 
