@@ -1,0 +1,54 @@
+[
+  {
+    "id": "kanti-vardhak-face-wash",
+    "name": "Kanti Vardhak Face Wash",
+    "size": "50 g",
+    "category": "Face Care",
+    "price": 69,
+    "mrp": 199,
+    "short": "An Ayurvedic powder face wash made with natural ingredients. Cleanses gently without stripping your skin's natural oils.",
+    "image": "images/face-wash-1.jpg",
+    "images": [
+      "images/face-wash-1.jpg",
+      "images/face-wash-2.jpg"
+    ],
+    "ingredients": ["Gram Flour", "Kasturi Haldi (Wild Turmeric)", "Amla", "Mulethi (Licorice)", "Neem", "Orange Peel"],
+    "benefits": [
+      "Cleanses without stripping natural oils",
+      "Helps prevent pimples & acne",
+      "Evens out complexion & skin tone",
+      "Balances oil production",
+      "Soothes sensitive or irritated skin",
+      "Brightens the skin"
+    ],
+    "concerns": ["acne", "dull-skin"],
+    "featured": true,
+    "inStock": true
+  },
+  {
+    "id": "keshya-churna-shampoo",
+    "name": "Keshya Churna Shampoo",
+    "size": "50 g",
+    "category": "Hair Care",
+    "price": 99,
+    "mrp": 249,
+    "short": "A herbal shampoo powder inspired by classical Ayurveda. Cleanses the scalp naturally and nourishes hair from the root.",
+    "image": "images/shampoo-1.jpg",
+    "images": [
+      "images/shampoo-1.jpg",
+      "images/shampoo-2.jpg"
+    ],
+    "ingredients": ["Shikakai", "Reetha", "Amla", "Bhringraj", "Neem", "Methi", "Hibiscus", "Vetiver (Khus)", "Brahmi"],
+    "benefits": [
+      "Reduces hair fall",
+      "Promotes hair growth",
+      "Controls dandruff & itching",
+      "Delays premature greying",
+      "Adds shine & softness",
+      "Cleanses naturally"
+    ],
+    "concerns": ["hair-fall", "dandruff"],
+    "featured": true,
+    "inStock": true
+  }
+]

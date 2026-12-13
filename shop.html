@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shop | Pranidhya Ayurveda</title>
+<meta name="description" content="Browse Pranidhya Ayurveda's herbal face and hair care products. 100% natural, chemical free, free delivery across India.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Shop</div>
+    <h1>Our products</h1>
+    <p class="lead" style="margin-top:12px">Pure herbal care, free delivery across India.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <input class="input search" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No products match your search.</p>
+  </div>
+</section>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script>
+(async function () {
+  const products = await PA.loadProducts();
+  const cats = ["All", ...new Set(products.map(p => p.category))];
+  const params = new URLSearchParams(location.search);
+  let cat = cats.includes(params.get("cat")) ? params.get("cat") : "All";
+  let q = "";
+  const filters = document.getElementById("filters");
+  const grid = document.getElementById("grid");
+  const empty = document.getElementById("empty");
+
+  function render() {
+    filters.innerHTML = cats.map(c => `<button class="filter ${c === cat ? "on" : ""}" data-c="${PA.esc(c)}">${PA.esc(c)}</button>`).join("");
+    const list = products.filter(p =>
+      (cat === "All" || p.category === cat) &&
+      (p.name + " " + p.short + " " + p.category + " " + p.ingredients.join(" ")).toLowerCase().includes(q));
+    grid.innerHTML = list.map(PA.cardHTML).join("");
+    empty.hidden = list.length > 0;
+    PA.reveal();
+  }
+  filters.addEventListener("click", e => { const b = e.target.closest(".filter"); if (b) { cat = b.dataset.c; render(); } });
+  document.getElementById("search").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+  render();
+})();
+</script>
+</body>
+</html>

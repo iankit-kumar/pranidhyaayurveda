@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inquiry | Pranidhya Ayurveda</title>
+<meta name="description" content="Send an inquiry to Pranidhya Ayurveda about our herbal products, orders or bulk requirements.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="inquiry">
+
+<section class="page-head">
+  <div class="container">
+    <div class="crumbs"><a href="index.html">Home</a> / Inquiry</div>
+    <h1>Send us an inquiry</h1>
+    <p class="lead" style="margin-top:12px">Questions, orders or bulk requirements? We'll reply as soon as we can.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:40px">
+  <div class="container form-wrap">
+    <form class="form-card" id="form" novalidate>
+      <div class="row2">
+        <div class="field"><label for="name">Full name *</label><input class="input" id="name" name="from_name" autocomplete="name" required><div class="err">Please enter your name.</div></div>
+        <div class="field"><label for="email">Email *</label><input class="input" id="email" name="from_email" type="email" autocomplete="email" required><div class="err">Please enter a valid email.</div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="phone">Phone *</label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" required><div class="err">Please enter a valid phone number.</div></div>
+        <div class="field"><label for="product">Product of interest</label><select class="select" id="product" name="product"><option value="General inquiry">General inquiry</option></select></div>
+      </div>
+      <div class="field"><label for="message">Message *</label><textarea id="message" name="message" required></textarea><div class="err">Please write a short message.</div></div>
+      <div class="hp" aria-hidden="true"><label>Leave empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn btn-primary" id="send" type="submit">Send inquiry</button>
+      <div class="notice" id="notice" role="status"></div>
+    </form>
+
+    <aside class="info-card">
+      <h3>Get in touch</h3>
+      <div class="info-item"><div class="ic">✉</div><div><small>Email</small><a id="iEmail"></a></div></div>
+      <div class="info-item"><div class="ic">☎</div><div><small>Phone</small><a id="iPhone"></a></div></div>
+      <div class="info-item"><div class="ic">⌖</div><div><small>Head office</small><span id="iAddr"></span></div></div>
+      <a class="btn btn-gold" id="iWa" target="_blank" rel="noopener" style="margin-top:6px">Chat on WhatsApp</a>
+    </aside>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+<script src="js/inquiry.js"></script>
+</body>
+</html>
