@@ -13,7 +13,7 @@
 </head>
 <body data-page="shop">
 
-<section class="section pd-wrap" style="padding-top:140px">
+<section class="section pd-wrap" style="padding-top:170px">
   <div class="container">
     <div class="crumbs"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb">Product</span></div>
     <div id="detail"></div>
@@ -28,6 +28,7 @@
 </section>
 
 <script src="js/config.js"></script>
+<script src="js/store.js"></script>
 <script src="js/main.js"></script>
 <script>
 (async function () {
@@ -59,7 +60,7 @@
       <p class="lead">${e(p.short)}</p>
       <div class="tags"><span class="tag">Inspired by Charaka Samhita</span><span class="tag">100% Herbal</span><span class="tag">Zero Preservatives</span></div>
       <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <a class="btn btn-primary" href="inquiry.html?product=${encodeURIComponent(p.id)}">Enquire to buy</a>
+        ${p.inStock ? `<button class="btn btn-primary" data-add="${e(p.id)}">Add to cart</button><button class="btn btn-gold" data-add="${e(p.id)}" data-buy>Buy now</button>` : `<span class="btn btn-ghost" style="opacity:.55;cursor:not-allowed">Out of stock</span><a class="btn btn-primary" href="inquiry.html?product=${encodeURIComponent(p.id)}">Ask about restock</a>`}
         <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent("Hello, I'm interested in " + p.name + " (" + p.size + ").")}">Chat on WhatsApp</a>
       </div>
       <h3>Benefits</h3>

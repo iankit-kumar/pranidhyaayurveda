@@ -1,30 +1,39 @@
 # Pranidhya Ayurveda: website
 
-Static site (HTML, CSS, JavaScript). No database, no build step.
+Static site (HTML, CSS, JavaScript). No server, no database, no build step.
 
 ## Run locally
 ```
 python -m http.server 5500
 ```
-Open http://localhost:5500 (needs a server, not a double-click, because products load from JSON).
+Open http://localhost:5500 (a server is needed because data loads from JSON).
 
 ## Structure
 | Path | Purpose |
 |---|---|
-| `index.html`, `shop.html`, `product.html`, `about.html`, `inquiry.html` | Pages |
-| `data/products.json` | **All product data.** Shop, product pages, homepage and inquiry dropdown read from this |
-| `js/config.js` | Brand name, contact details, WhatsApp number, EmailJS keys |
-| `admin/index.html` | Product manager: add/edit/delete products, then download `products.json` |
-| `css/style.css`, `js/main.js` | Shared styling, header/footer, helpers |
+| `index.html`, `shop.html`, `product.html`, `about.html`, `inquiry.html`, `checkout.html` | Pages |
+| `data/products.json` | Published product list |
+| `data/reviews.json` | Homepage guest reviews (currently **sample** reviews, marked `"sample": true`) |
+| `js/config.js` | Brand details, WhatsApp number, EmailJS keys, admin login hash |
+| `js/store.js` | Cart / orders / products storage (browser localStorage) |
+| `admin/index.html` | Admin panel: Products (add, edit, stock on/off) and Orders (status) |
 
-## Managing products
-1. Open `/admin/`, edit products, press **Save changes**.
-2. Click **Download products.json** and replace `data/products.json`.
-3. Commit and push. The site updates.
+## Admin
+Open `/admin/`. Demo login: user `admin`, password in `js/config.js` (stored as a SHA-256 hash).
+This protection is for demos only: anyone can read the page source. Use a real backend before going live.
 
-## EmailJS (inquiry form)
-1. Create an EmailJS account, add an email service (e.g. Gmail) and a template.
-2. Template variables: `{{from_name}}`, `{{from_email}}`, `{{phone}}`, `{{product}}`, `{{message}}`. Set "Reply-To" to `{{reply_to}}` and "To email" to the inbox that should receive inquiries.
-3. Put the **Public Key**, **Service ID** and **Template ID** in `js/config.js`.
+## Important: how data is stored
+Products edited in admin, the cart and orders are saved **in the browser they were made in**.
+- To publish product changes to every visitor: admin → **Download products.json** → replace `data/products.json` → push.
+- Orders reach the store owner by **email** (EmailJS). The admin Orders tab only shows orders placed on the same browser.
+- For a shared admin and orders list across devices, a hosted database is needed (e.g. Firebase). `js/store.js` is the only file to swap.
 
-Until these are filled, the form opens the visitor's email app as a fallback.
+## EmailJS (inquiry + order emails)
+1. Create a free EmailJS account and add an email service (e.g. Gmail).
+2. Create two templates, with **To email** = `care@pranidhyaayurveda.com` and **Reply-To** = `{{reply_to}}`:
+   - **Inquiry** variables: `{{from_name}}`, `{{from_email}}`, `{{phone}}`, `{{product}}`, `{{message}}`
+   - **New order** variables: `{{order_id}}`, `{{customer_name}}`, `{{customer_email}}`, `{{customer_phone}}`, `{{address}}`, `{{items}}`, `{{total}}`, `{{payment}}`, `{{note}}`
+3. Put Public Key, Service ID, `templateId` (inquiry) and `orderTemplateId` (orders) in `js/config.js`.
+4. In EmailJS, restrict allowed domains to the live site.
+
+Until configured: inquiries open the visitor's email app, and orders are saved but flagged "Email not sent" in admin.

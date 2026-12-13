@@ -4,132 +4,338 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Product Manager | Pranidhya Ayurveda</title>
+<title>Admin | Pranidhya Ayurveda</title>
+<link rel="icon" href="../images/logo.png">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 <style>
- body{background:var(--cream-2)}
- .bar{background:var(--green-900);color:#fff;padding:16px 0}
- .bar .container{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
- .bar h1{font-size:1.5rem}
- .layout{display:grid;grid-template-columns:300px 1fr;gap:26px;padding:30px 0}
- .list{background:#fff;border-radius:18px;padding:14px;box-shadow:var(--shadow);align-self:start}
- .item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;cursor:pointer;border:0;background:none;width:100%;text-align:left}
+ body{background:#e9ece4}
+ .login{min-height:100vh;display:grid;place-items:center;background:var(--forest);padding:20px;position:relative;overflow:hidden}
+ .login::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:#0e8a56;filter:blur(110px);opacity:.5;top:-200px;right:-120px}
+ .login-card{position:relative;background:#fff;border-radius:30px;padding:44px;width:min(420px,100%);text-align:center}
+ .login-card img{width:64px;height:64px;margin:0 auto 14px}
+ .login-card h1{font-size:2rem;margin-bottom:6px}
+ .login-card .field{text-align:left}
+ .bar{background:var(--forest);color:#fff;position:sticky;top:0;z-index:20}
+ .bar .container{display:flex;align-items:center;gap:18px;height:70px}
+ .bar .brand{font-size:1.05rem}
+ .tabs{display:flex;gap:6px;margin-left:16px}
+ .tab{background:none;border:0;color:#b9cfc4;padding:9px 20px;border-radius:999px;font-weight:600;font-size:.92rem;display:flex;gap:8px;align-items:center}
+ .tab.on{background:var(--leaf);color:var(--forest)}
+ .tab .n{background:var(--coral);color:#fff;border-radius:999px;font-size:.7rem;padding:1px 8px}
+ .grow{flex:1}
+ .bar a,.bar button.out{color:#b9cfc4;font-size:.88rem;background:none;border:0}
+ .bar a:hover,.bar button.out:hover{color:var(--leaf)}
+ .wrap{padding:30px 0 80px}
+ .layout{display:grid;grid-template-columns:330px 1fr;gap:24px;align-items:start}
+ .list,.panel,.ocard{background:#fff;border-radius:24px;box-shadow:var(--shadow)}
+ .list{padding:14px}
+ .item{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;cursor:pointer;width:100%;text-align:left;border:0;background:none}
  .item:hover,.item.on{background:var(--green-100)}
- .item img{width:48px;height:48px;border-radius:10px;object-fit:cover;background:var(--green-100)}
- .item b{display:block;font-size:.9rem;line-height:1.3}.item small{color:var(--muted)}
- .panel{background:#fff;border-radius:18px;padding:30px;box-shadow:var(--shadow)}
- .panel h2{font-size:1.8rem;margin-bottom:18px}
+ .item img{width:50px;height:50px;border-radius:12px;object-fit:cover;background:var(--green-100);flex:none}
+ .item .t{flex:1;min-width:0}.item b{display:block;font-size:.9rem;line-height:1.25}.item small{color:var(--muted)}
+ .sw{position:relative;width:42px;height:24px;flex:none}
+ .sw input{opacity:0;width:100%;height:100%;position:absolute;inset:0;margin:0;cursor:pointer;z-index:1}
+ .sw i{position:absolute;inset:0;border-radius:999px;background:#c5cdc8;transition:.25s}
+ .sw i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s}
+ .sw input:checked+i{background:var(--leaf-d)}
+ .sw input:checked+i::after{transform:translateX(18px)}
+ .panel{padding:32px}
+ .panel h2{font-size:2rem;margin-bottom:18px}
+ .tip{background:#eaf7f0;border:1px solid #bfe9d2;padding:14px 18px;border-radius:14px;font-size:.86rem;margin-bottom:22px;color:#14513a}
  .help{font-size:.78rem;color:var(--muted);margin-top:4px}
- .tip{background:#fff8e1;border:1px solid var(--gold-soft);padding:14px 18px;border-radius:12px;font-size:.88rem;margin-bottom:22px}
  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
- .danger{border-color:#b3261e;color:#b3261e}.danger:hover{background:#b3261e;color:#fff}
- .check{display:flex;gap:8px;align-items:center;margin-bottom:18px}.check input{width:18px;height:18px}
- @media(max-width:800px){.layout{grid-template-columns:1fr}}
+ .danger{color:#b3261e;border-color:#b3261e}.danger:hover{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
+ .check{display:flex;gap:10px;align-items:center;margin-bottom:16px;font-weight:500}
+ .check input{width:18px;height:18px;accent-color:var(--leaf-d)}
+ .stockbox{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;background:var(--green-100);margin-bottom:18px}
+ .stockbox b{display:block}.stockbox small{color:var(--muted)}
+ .preview{width:110px;height:110px;border-radius:18px;object-fit:cover;background:var(--green-100);margin-bottom:10px}
+ /* orders */
+ .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}
+ .stat{background:#fff;border-radius:20px;padding:20px 22px;box-shadow:var(--shadow)}
+ .stat b{font-family:var(--display);font-size:2.2rem;letter-spacing:-.04em;display:block;line-height:1}
+ .stat small{color:var(--muted)}
+ .ofilter{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+ .ocard{padding:24px;margin-bottom:14px}
+ .ohead{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+ .ohead .id{font-family:var(--display);font-weight:700;font-size:1.2rem;letter-spacing:-.02em}
+ .ohead small{color:var(--muted)}
+ .badge{font-size:.72rem;font-weight:600;padding:3px 11px;border-radius:999px;background:#e3e8e5;color:#46554d}
+ .badge.ok{background:#d6f5e4;color:#0b5a37}.badge.bad{background:#fde8e6;color:#8c1d18}.badge.warn{background:#fff1d6;color:#7a5200}
+ .obody{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);font-size:.92rem}
+ .obody h4{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+ .oi{display:flex;justify-content:space-between;padding:3px 0}
+ .statusrow{display:flex;gap:10px;align-items:center;margin-top:16px}
+ .statusrow .select{max-width:230px;padding:10px 14px}
+ .empty{text-align:center;padding:70px 0;color:var(--muted)}
+ [hidden]{display:none!important}
+ @media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.obody{grid-template-columns:1fr}.bar .container{flex-wrap:wrap;height:auto;padding:12px 0}.tabs{margin-left:0}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="container">
-  <h1>Product Manager</h1>
-  <div class="actions" style="margin:0">
-    <button class="btn btn-gold btn-sm" id="download">⬇ Download products.json</button>
-    <a class="btn btn-ghost btn-sm" style="color:#fff;border-color:#fff" href="../index.html">View site</a>
-  </div>
-</div></div>
 
-<div class="container layout">
-  <div class="list">
-    <button class="btn btn-primary btn-sm" id="add" style="width:100%;justify-content:center;margin-bottom:10px">+ Add product</button>
-    <div id="items"></div>
-  </div>
-  <div class="panel" id="panel"></div>
+<!-- Login -->
+<div class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <img src="../images/logo.png" alt="">
+    <h1>Admin <em>login</em></h1>
+    <p style="color:var(--muted);margin-bottom:24px">Pranidhya Ayurveda store manager</p>
+    <div class="field"><label for="u">Username</label><input class="input" id="u" autocomplete="username"></div>
+    <div class="field"><label for="p">Password</label><input class="input" id="p" type="password" autocomplete="current-password"></div>
+    <div class="notice fail" id="lerr" style="display:none;margin:0 0 16px">Incorrect username or password.</div>
+    <button class="btn btn-primary" style="width:100%" type="submit">Sign in</button>
+  </form>
 </div>
 
+<!-- Dashboard -->
+<div id="app" hidden>
+  <div class="bar"><div class="container">
+    <a class="brand" href="../index.html" style="color:#fff"><img src="../images/logo.png" alt="" width="34" height="34"><span>Admin</span></a>
+    <div class="tabs">
+      <button class="tab on" data-tab="products">Products</button>
+      <button class="tab" data-tab="orders">Orders <span class="n" id="newBadge" hidden>0</span></button>
+    </div>
+    <div class="grow"></div>
+    <a href="../index.html" target="_blank">View site ↗</a>
+    <button class="out" id="logout">Sign out</button>
+  </div></div>
+
+  <div class="container wrap">
+    <!-- Products -->
+    <section id="tab-products">
+      <div class="layout">
+        <div class="list">
+          <button class="btn btn-primary btn-sm" id="add" style="width:100%;margin-bottom:10px">+ Add product</button>
+          <div id="items"></div>
+        </div>
+        <div class="panel" id="panel"></div>
+      </div>
+    </section>
+
+    <!-- Orders -->
+    <section id="tab-orders" hidden>
+      <div class="stats" id="stats"></div>
+      <div class="ofilter">
+        <select class="select" id="ofilter" style="max-width:240px"><option value="">All statuses</option></select>
+        <span style="color:var(--muted);font-size:.85rem" id="ocount"></span>
+      </div>
+      <div id="orders"></div>
+    </section>
+  </div>
+</div>
+
+<script src="../js/config.js"></script>
+<script src="../js/store.js"></script>
 <script>
-let products = [], cur = -1, dirty = false;
+Store.base = "../";
 const $ = id => document.getElementById(id);
+const S = window.SITE;
+const inr = n => "₹" + Number(n).toLocaleString("en-IN");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pv = u => (u && !/^(https?:|data:|\/)/.test(u) ? "../" + u : (u || ""));
 const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-fetch("../data/products.json").then(r => r.json()).then(d => { products = d; list(); if (d.length) edit(0); else blank(); })
-  .catch(() => { $("panel").innerHTML = '<p>Could not load products.json. Open this page through the website (not by double-clicking the file).</p>'; });
+/* ---------- login (demo-level protection) ---------- */
+async function sha(t) {
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+}
+function enter() { $("login").hidden = true; $("app").hidden = false; boot(); }
+if (sessionStorage.getItem("pa_admin") === "1") enter();
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const ok = $("u").value.trim() === S.admin.user && (await sha($("p").value)) === S.admin.passHash;
+  $("lerr").style.display = ok ? "none" : "block";
+  if (ok) { sessionStorage.setItem("pa_admin", "1"); enter(); }
+});
+$("logout").onclick = () => { sessionStorage.removeItem("pa_admin"); location.reload(); };
 
-window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+/* ---------- tabs ---------- */
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("on", x === t));
+  $("tab-products").hidden = t.dataset.tab !== "products";
+  $("tab-orders").hidden = t.dataset.tab !== "orders";
+  if (t.dataset.tab === "orders") renderOrders();
+});
+
+/* ---------- products ---------- */
+let products = [], cur = -1;
+async function boot() {
+  products = await Store.products();
+  list(); products.length ? edit(0) : blank();
+  $("ofilter").innerHTML = '<option value="">All statuses</option>' + Store.STATUSES.map(s => `<option>${s}</option>`).join("");
+  $("ofilter").onchange = renderOrders;
+  badge();
+}
+const persist = () => Store.saveProducts(products.filter(p => !p._new));
 
 function list() {
-  $("items").innerHTML = products.map((p, i) => `<button class="item ${i === cur ? "on" : ""}" data-i="${i}"><img src="${pv(p.image)}" alt=""><span><b>${p.name || "Untitled"}</b><small>₹${p.price || 0} · ${p.category || ""}</small></span></button>`).join("");
+  $("items").innerHTML = products.map((p, i) => `
+    <div class="item ${i === cur ? "on" : ""}" data-i="${i}">
+      <img src="${esc(pv(p.image))}" alt="">
+      <div class="t"><b>${esc(p.name || "Untitled")}</b><small>${inr(p.price || 0)} · ${p.inStock ? "In stock" : "Out of stock"}</small></div>
+      <label class="sw" title="In stock"><input type="checkbox" data-stock="${i}" ${p.inStock ? "checked" : ""}><i></i></label>
+    </div>`).join("") || '<p class="empty">No products yet.</p>';
 }
-$("items").addEventListener("click", e => { const b = e.target.closest(".item"); if (b) edit(+b.dataset.i); });
+$("items").addEventListener("click", e => {
+  const sw = e.target.closest("[data-stock]");
+  if (sw) { products[+sw.dataset.stock].inStock = sw.checked; persist(); list(); if (cur === +sw.dataset.stock) edit(cur); return; }
+  if (e.target.closest(".sw")) return;
+  const b = e.target.closest(".item"); if (b) edit(+b.dataset.i);
+});
 $("add").onclick = blank;
 
 function blank() {
-  products.push({ id: "", name: "New product", size: "", category: "Face Care", price: 0, mrp: 0, short: "", image: "", images: [], ingredients: [], benefits: [], concerns: [], featured: false, inStock: true });
-  dirty = true; edit(products.length - 1);
+  products = products.filter(p => !p._new);
+  products.push({ id: "", name: "", size: "", category: "Face Care", price: 0, mrp: 0, short: "", image: "", images: [], ingredients: [], benefits: [], concerns: [], featured: false, inStock: true, _new: true });
+  edit(products.length - 1);
 }
 
 function edit(i) {
   cur = i; const p = products[i]; list();
   $("panel").innerHTML = `
-  <h2>${p.name || "Product"}</h2>
-  <div class="tip">Edit, then press <b>Save changes</b>. When done, click <b>Download products.json</b> and replace <code>data/products.json</code> in the project, then commit &amp; push to publish.</div>
+  <h2>${p._new ? "Add product" : esc(p.name || "Product")}</h2>
+  <div class="tip">Changes are saved in this browser and appear in the shop here instantly. To publish them for every visitor, press <b>Download products.json</b>, replace <code>data/products.json</code> in the project, then push to GitHub.</div>
+  <div class="stockbox"><label class="sw"><input type="checkbox" id="f_stock" ${p.inStock ? "checked" : ""}><i></i></label><div><b id="stockTxt">${p.inStock ? "In stock" : "Out of stock"}</b><small>Out-of-stock products can't be added to cart</small></div></div>
   <div class="row2">
-    <div class="field"><label>Name *</label><input class="input" id="f_name" value="${attr(p.name)}"></div>
-    <div class="field"><label>Pack size</label><input class="input" id="f_size" value="${attr(p.size)}" placeholder="50 g"></div>
+    <div class="field"><label>Name *</label><input class="input" id="f_name" value="${esc(p.name)}"></div>
+    <div class="field"><label>Pack size</label><input class="input" id="f_size" value="${esc(p.size)}" placeholder="50 g"></div>
   </div>
   <div class="row2">
-    <div class="field"><label>Category</label><input class="input" id="f_category" value="${attr(p.category)}" list="cats"><datalist id="cats">${[...new Set(products.map(x => x.category))].map(c => `<option value="${attr(c)}">`).join("")}</datalist></div>
-    <div class="field"><label>Concerns (comma separated)</label><input class="input" id="f_concerns" value="${attr((p.concerns || []).join(", "))}" placeholder="hair-fall, dandruff"><div class="help">Used by the "Find your ritual" section.</div></div>
+    <div class="field"><label>Category</label><input class="input" id="f_category" value="${esc(p.category)}" list="cats"><datalist id="cats">${[...new Set(products.map(x => x.category))].map(c => `<option value="${esc(c)}">`).join("")}</datalist></div>
+    <div class="field"><label>Concerns (comma separated)</label><input class="input" id="f_concerns" value="${esc((p.concerns || []).join(", "))}" placeholder="hair-fall, dandruff"><div class="help">Used by "Find your ritual" on the homepage.</div></div>
   </div>
   <div class="row2">
     <div class="field"><label>Selling price (₹) *</label><input class="input" id="f_price" type="number" min="0" value="${p.price}"></div>
     <div class="field"><label>MRP (₹)</label><input class="input" id="f_mrp" type="number" min="0" value="${p.mrp}"></div>
   </div>
   <div class="field"><label>Short description</label><textarea id="f_short" style="min-height:80px">${esc(p.short)}</textarea></div>
-  <div class="field"><label>Main image (URL or path like images/face-wash.jpg)</label><input class="input" id="f_image" value="${attr(p.image)}"></div>
-  <div class="field"><label>More images (one per line)</label><textarea id="f_images" style="min-height:70px">${esc((p.images || []).join("\n"))}</textarea></div>
+  <div class="field">
+    <label>Product photo</label>
+    <img class="preview" id="prev" src="${esc(pv(p.image))}" alt="" ${p.image ? "" : "hidden"}>
+    <input class="input" type="file" id="f_file" accept="image/*">
+    <div class="help">Upload a photo (auto-resized), or paste an image path/URL below.</div>
+    <input class="input" id="f_image" value="${p.image && p.image.startsWith("data:") ? "" : esc(p.image)}" placeholder="images/my-product.jpg" style="margin-top:8px">
+  </div>
   <div class="row2">
     <div class="field"><label>Ingredients (one per line)</label><textarea id="f_ing">${esc((p.ingredients || []).join("\n"))}</textarea></div>
     <div class="field"><label>Benefits (one per line)</label><textarea id="f_ben">${esc((p.benefits || []).join("\n"))}</textarea></div>
   </div>
   <label class="check"><input type="checkbox" id="f_feat" ${p.featured ? "checked" : ""}> Show on homepage (featured)</label>
-  <label class="check"><input type="checkbox" id="f_stock" ${p.inStock ? "checked" : ""}> In stock</label>
   <div class="actions">
-    <button class="btn btn-primary" id="save">Save changes</button>
-    <button class="btn btn-ghost danger" id="del">Delete product</button>
+    <button class="btn btn-primary" id="save">Save product</button>
+    <button class="btn btn-ghost danger" id="del">Delete</button>
+    <span class="grow"></span>
+    <button class="btn btn-gold btn-sm" id="dl">⬇ Download products.json</button>
+    ${Store.hasLocalProducts() ? '<button class="btn btn-ghost btn-sm" id="reset">Reset to published</button>' : ""}
   </div>
   <div class="notice" id="msg"></div>`;
+
+  $("f_stock").onchange = e => { $("stockTxt").textContent = e.target.checked ? "In stock" : "Out of stock"; };
+  $("f_file").onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    const data = await resize(f, 900);
+    products[cur].image = data; $("prev").src = data; $("prev").hidden = false; $("f_image").value = "";
+  };
   $("save").onclick = save;
-  $("del").onclick = () => { if (confirm("Delete this product?")) { products.splice(cur, 1); dirty = true; cur = -1; list(); products.length ? edit(0) : ($("panel").innerHTML = "<p>No products. Click “Add product”.</p>"); } };
+  $("dl").onclick = download;
+  $("del").onclick = () => {
+    if (!confirm("Delete this product?")) return;
+    products.splice(cur, 1); persist(); cur = -1; list();
+    products.length ? edit(0) : ($("panel").innerHTML = '<p class="empty">No products. Click “Add product”.</p>');
+  };
+  if ($("reset")) $("reset").onclick = async () => {
+    if (!confirm("Discard your local changes and show the published products?")) return;
+    Store.resetProducts(); products = await Store.products(); cur = -1; list(); edit(0);
+  };
+}
+
+function resize(file, max) {
+  return new Promise(res => {
+    const r = new FileReader();
+    r.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = img.width * k; c.height = img.height * k;
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        res(c.toDataURL("image/jpeg", .82));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
 }
 
 function save() {
-  const p = products[cur];
-  const name = $("f_name").value.trim();
+  const p = products[cur], name = $("f_name").value.trim();
   if (!name) return msg("Name is required.", "fail");
+  const typed = $("f_image").value.trim();
   Object.assign(p, {
     name, size: $("f_size").value.trim(), category: $("f_category").value.trim() || "General",
     price: +$("f_price").value || 0, mrp: +$("f_mrp").value || 0,
-    short: $("f_short").value.trim(), image: $("f_image").value.trim(),
-    images: lines($("f_images").value), ingredients: lines($("f_ing").value), benefits: lines($("f_ben").value),
-    concerns: $("f_concerns").value.split(",").map(x => slug(x)).filter(Boolean),
+    short: $("f_short").value.trim(),
+    ingredients: lines($("f_ing").value), benefits: lines($("f_ben").value),
+    concerns: $("f_concerns").value.split(",").map(slug).filter(Boolean),
     featured: $("f_feat").checked, inStock: $("f_stock").checked
   });
-  if (!p.images.length && p.image) p.images = [p.image];
-  if (!p.image && p.images.length) p.image = p.images[0];
-  if (!p.id) p.id = slug(name);
-  dirty = true; list(); msg("Saved. Remember to download products.json when you're done.", "ok");
+  if (typed) p.image = typed;
+  if (!p.image) return msg("Please add a product photo.", "fail");
+  p.images = [p.image, ...(p.images || []).filter(x => x !== p.image)].slice(0, 4);
+  if (!p.id) p.id = slug(name) || "product-" + Date.now();
+  if (products.filter(x => x.id === p.id).length > 1) p.id += "-" + Date.now().toString(36).slice(-3);
+  delete p._new;
+  try { persist(); } catch (e) { return msg("Browser storage is full. Use a smaller photo or an image path instead.", "fail"); }
+  list(); msg("Saved. It's now live in the shop on this browser.", "ok");
 }
 function msg(t, c) { const m = $("msg"); m.className = "notice " + c; m.textContent = t; }
 
-$("download").onclick = () => {
-  const clean = products.filter(p => p.name && p.id);
-  const blob = new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "products.json"; a.click();
-  dirty = false;
-};
-function pv(u){return u && !/^(https?:|\/)/.test(u) ? "../" + u : (u || "");}
-function esc(s) { return String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
-function attr(s) { return esc(s).replace(/"/g, "&quot;"); }
+function download() {
+  const clean = products.filter(p => p.name && p.id).map(({ _new, ...r }) => r);
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(clean, null, 2) + "\n"], { type: "application/json" }));
+  a.download = "products.json"; a.click();
+}
+
+/* ---------- orders ---------- */
+function badge() {
+  const n = Store.orders().filter(o => o.status === "New Order").length;
+  $("newBadge").textContent = n; $("newBadge").hidden = n === 0;
+}
+function renderOrders() {
+  const all = Store.orders(), f = $("ofilter").value;
+  const shown = f ? all.filter(o => o.status === f) : all;
+  const rev = all.filter(o => o.status !== "Cancelled").reduce((s, o) => s + o.total, 0);
+  $("stats").innerHTML = `
+    <div class="stat"><b>${all.length}</b><small>Total orders</small></div>
+    <div class="stat"><b>${all.filter(o => o.status === "New Order").length}</b><small>New orders</small></div>
+    <div class="stat"><b>${all.filter(o => ["Confirmed", "Processing", "Shipped", "Out for Delivery"].includes(o.status)).length}</b><small>In progress</small></div>
+    <div class="stat"><b>${inr(rev)}</b><small>Order value (excl. cancelled)</small></div>`;
+  $("ocount").textContent = `${shown.length} order${shown.length === 1 ? "" : "s"}`;
+  $("orders").innerHTML = shown.length ? shown.map(o => {
+    const d = new Date(o.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    const em = { sent: ["ok", "Email sent"], failed: ["bad", "Email failed"], "not-configured": ["warn", "Email not sent"] }[o.emailStatus] || ["warn", "Email not sent"];
+    return `
+    <div class="ocard">
+      <div class="ohead">
+        <div><span class="id">${esc(o.id)}</span><br><small>${d} · ${esc(o.payment)}</small></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="badge ${em[0]}">${em[1]}</span><b style="font-family:var(--display);font-size:1.4rem">${inr(o.total)}</b></div>
+      </div>
+      <div class="obody">
+        <div><h4>Items</h4>${o.items.map(i => `<div class="oi"><span>${i.qty} × ${esc(i.name)} <small style="color:var(--muted)">${esc(i.size || "")}</small></span><span>${inr(i.price * i.qty)}</span></div>`).join("")}</div>
+        <div><h4>Customer</h4><b>${esc(o.customer.name)}</b><br>${esc(o.customer.phone)}<br>${esc(o.customer.email)}<br><span style="color:var(--muted)">${esc(o.address)}</span>${o.note ? `<br><i>Note: ${esc(o.note)}</i>` : ""}</div>
+      </div>
+      <div class="statusrow"><label style="font-weight:600;font-size:.86rem">Status</label>
+        <select class="select" data-oid="${esc(o.id)}">${Store.STATUSES.map(s => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></div>
+    </div>`;
+  }).join("") : '<div class="empty">No orders yet. Orders placed on this browser will appear here.</div>';
+}
+$("orders").addEventListener("change", e => {
+  const s = e.target.closest("[data-oid]"); if (!s) return;
+  Store.updateOrder(s.dataset.oid, { status: s.value }); badge(); renderOrders();
+});
 </script>
 </body>
 </html>

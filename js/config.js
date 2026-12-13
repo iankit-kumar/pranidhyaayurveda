@@ -9,11 +9,22 @@ window.SITE = {
   logo: "images/logo.png",
   founderPhoto: "images/founder.png",
 
-  /* EmailJS: fill these three values (see README.md). Until then the
-     inquiry form falls back to opening the visitor's email app. */
+  /* EmailJS: fill these values (see README.md).
+     - templateId       : inquiry form template
+     - orderTemplateId  : "new order" email template
+     Until set, inquiries fall back to the visitor's email app and orders are
+     saved but flagged "email not sent" in the admin panel. */
   emailjs: {
     publicKey: "",
     serviceId: "",
-    templateId: ""
+    templateId: "",
+    orderTemplateId: ""
+  },
+
+  /* Admin login (demo-level protection, see README). The password is stored
+     as a SHA-256 hash. To change it, hash your new password and paste it here. */
+  admin: {
+    user: "admin",
+    passHash: "282249d042723de58062304f925345e1e3715eb4e60e6c3624f1e657dab34967"
   }
 };

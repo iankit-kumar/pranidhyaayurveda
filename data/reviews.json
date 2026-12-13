@@ -1,0 +1,58 @@
+[
+  {
+    "name": "Priya S.",
+    "city": "Lucknow",
+    "rating": 5,
+    "product": "Keshya Churna Shampoo",
+    "text": "Hair fall had been bothering me for months. After a few weeks with this shampoo, I'm seeing far fewer strands on my comb.",
+    "sample": true
+  },
+  {
+    "name": "Rohit K.",
+    "city": "Kanpur",
+    "rating": 5,
+    "product": "Keshya Churna Shampoo",
+    "text": "The itching and dandruff have calmed down a lot. It feels like a proper herbal wash, with no chemical smell at all.",
+    "sample": true
+  },
+  {
+    "name": "Ananya M.",
+    "city": "Delhi",
+    "rating": 5,
+    "product": "Kanti Vardhak Face Wash",
+    "text": "My skin feels clean but never tight. The turmeric and neem powder is exactly what my oily skin needed.",
+    "sample": true
+  },
+  {
+    "name": "Sunita D.",
+    "city": "Varanasi",
+    "rating": 4,
+    "product": "Keshya Churna Shampoo",
+    "text": "Reminds me of the shikakai and reetha my grandmother used. My hair is softer, and the fragrance is natural and mild.",
+    "sample": true
+  },
+  {
+    "name": "Neha G.",
+    "city": "Mumbai",
+    "rating": 5,
+    "product": "Kanti Vardhak Face Wash",
+    "text": "Fewer breakouts and a more even tone in about a month. I love that it is chemical free and so simple.",
+    "sample": true
+  },
+  {
+    "name": "Vikram T.",
+    "city": "Patna",
+    "rating": 5,
+    "product": "Keshya Churna Shampoo",
+    "text": "Bought it for my mother who struggles with hair fall. She now asks me to reorder before it runs out.",
+    "sample": true
+  },
+  {
+    "name": "Arjun P.",
+    "city": "Jaipur",
+    "rating": 4,
+    "product": "Kanti Vardhak Face Wash",
+    "text": "Great value for a herbal face wash. Packaging is neat, delivery was quick, and the powder is very fine.",
+    "sample": true
+  }
+]

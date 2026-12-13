@@ -104,6 +104,20 @@
   </div>
 </section>
 
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="rev-head reveal">
+      <div>
+        <span class="eyebrow">Guest Reviews</span>
+        <h2>Loved by people who<br>care about <em>purity.</em></h2>
+      </div>
+      <div class="rev-nav"><button id="revPrev" aria-label="Previous">←</button><button id="revNext" aria-label="Next">→</button></div>
+    </div>
+    <div class="rev-track" id="revTrack"></div>
+    <p class="rev-note" id="revNote" hidden>Sample reviews shown for demo purposes. Replace them with real customer reviews in data/reviews.json.</p>
+  </div>
+</section>
+
 <section class="section" style="padding-top:0">
   <div class="container">
     <div class="cta reveal">
@@ -115,6 +129,7 @@
 </section>
 
 <script src="js/config.js"></script>
+<script src="js/store.js"></script>
 <script src="js/main.js"></script>
 <script>
 (async function () {
@@ -150,6 +165,21 @@
   }
   chips.addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) show(b.dataset.c); });
   if (concerns.length) show(concerns[0]);
+  // Guest reviews
+  try {
+    const revs = await fetch("data/reviews.json").then(r => r.json());
+    const track = document.getElementById("revTrack");
+    track.innerHTML = revs.map(r => `
+      <article class="rev">
+        <div class="stars" aria-label="${r.rating} out of 5">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</div>
+        <p>“${PA.esc(r.text)}”</p>
+        <div class="rev-by"><span class="av">${PA.esc(r.name[0])}</span><div><b>${PA.esc(r.name)}</b><small>${PA.esc(r.city)}</small></div><span class="rev-tag">${PA.esc(r.product)}</span></div>
+      </article>`).join("");
+    document.getElementById("revNote").hidden = !revs.some(r => r.sample);
+    const step = () => track.querySelector(".rev").offsetWidth + 20;
+    document.getElementById("revPrev").onclick = () => track.scrollBy({ left: -step(), behavior: "smooth" });
+    document.getElementById("revNext").onclick = () => track.scrollBy({ left: step(), behavior: "smooth" });
+  } catch (e) { document.getElementById("reviews").hidden = true; }
   PA.reveal();
 })();
 </script>
